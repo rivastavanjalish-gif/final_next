@@ -1,0 +1,107 @@
+@import "tailwindcss" source(none);
+@source "../";
+@source not "../generated";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --palette-forest: #1e3b2f;
+  --palette-sage: #7f8c6a;
+  --palette-cream: #f5f0e6;
+  --palette-sand: #c8b48a;
+  --primary: var(--palette-forest);
+  --primary-strong: color-mix(in srgb, var(--palette-forest) 80%, black);
+  --on-primary: var(--palette-cream);
+  --accent: var(--palette-sand);
+  --accent-hover: color-mix(
+    in srgb,
+    var(--palette-sand) 72%,
+    var(--palette-cream)
+  );
+  --background: var(--palette-cream);
+  --foreground: var(--palette-forest);
+  --surface: color-mix(in srgb, var(--palette-cream) 52%, white);
+  --muted: color-mix(in srgb, var(--palette-forest) 67%, var(--palette-sage));
+  --border: color-mix(in srgb, var(--palette-sand) 46%, var(--palette-cream));
+  --control-border: var(--palette-sage);
+  --destructive: #b4232c;
+  --brand-dot: var(--muted);
+  --highlight: color-mix(
+    in srgb,
+    var(--palette-sage) 23%,
+    var(--palette-cream)
+  );
+  color-scheme: light;
+}
+.dark {
+  --primary: var(--palette-sand);
+  --primary-strong: var(--accent-hover);
+  --on-primary: var(--palette-forest);
+  --background: color-mix(in srgb, var(--palette-forest) 54%, black);
+  --foreground: var(--palette-cream);
+  --surface: color-mix(in srgb, var(--palette-forest) 80%, black);
+  --muted: color-mix(in srgb, var(--palette-cream) 64%, var(--palette-sage));
+  --border: color-mix(in srgb, var(--palette-sage) 40%, var(--palette-forest));
+  --control-border: var(--palette-sage);
+  --brand-dot: var(--palette-sand);
+  --highlight: color-mix(
+    in srgb,
+    var(--palette-sage) 23%,
+    var(--palette-forest)
+  );
+  --destructive: #fca5a5;
+  color-scheme: dark;
+}
+@theme inline {
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-heading: var(--font-manrope), Arial, sans-serif;
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-on-primary: var(--on-primary);
+  --color-forest: var(--palette-forest);
+  --color-sage: var(--palette-sage);
+  --color-cream: var(--palette-cream);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-control-border: var(--control-border);
+  --color-destructive: var(--destructive);
+  --color-brand-dot: var(--brand-dot);
+  --color-highlight: var(--highlight);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-manrope), Arial, sans-serif;
+}
+:focus-visible {
+  outline: 2px solid var(--brand-dot);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--palette-sand);
+}
+::selection {
+  background: var(--palette-sand);
+  color: var(--palette-forest);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
